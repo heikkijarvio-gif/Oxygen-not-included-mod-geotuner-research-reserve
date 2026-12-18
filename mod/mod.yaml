@@ -1,0 +1,8 @@
+title: "Geotuner Research Reserve"
+description: |-
+  All design and gameplay decisions made by humans. Coded with AI
+  Stores up to 200% Geotuner research data. At 100% remaining, a duplicant can
+  complete another normal research job to add one charge, up to 200%. Each job
+  consumes the usual material batch. Data still drains only while the geyser
+  erupts; geyser output, temperature, power use and tuning limits are unchanged.
+staticID: HeikkiJarvio.GeotunerResearchReserve
