@@ -18,6 +18,37 @@ namespace GeotunerResearchReserve
         }
     }
 
+    [HarmonyPatch(typeof(GeoTuner), "TriggerSoundsForGeyserChange")]
+    internal static class GeoTunerSoundsPatch
+    {
+        private static bool Prefix(GeoTuner.Instance smi)
+        {
+            var geyser = smi.GetAssignedGeyser();
+            if (geyser == null)
+                return true;
+
+            // Harmony can initialize GeoTuner before the game's sound table loads.
+            // Resolve missing cached paths once the sound is actually needed.
+            switch (geyser.configuration.geyserType.shape)
+            {
+                case GeyserConfigurator.GeyserShape.Liquid:
+                    if (string.IsNullOrEmpty(GeoTuner.liquidGeyserTuningSoundPath))
+                        GeoTuner.liquidGeyserTuningSoundPath = GlobalAssets.GetSound("GeoTuner_Tuning_Geyser");
+                    return !string.IsNullOrEmpty(GeoTuner.liquidGeyserTuningSoundPath);
+                case GeyserConfigurator.GeyserShape.Gas:
+                    if (string.IsNullOrEmpty(GeoTuner.gasGeyserTuningSoundPath))
+                        GeoTuner.gasGeyserTuningSoundPath = GlobalAssets.GetSound("GeoTuner_Tuning_Vent");
+                    return !string.IsNullOrEmpty(GeoTuner.gasGeyserTuningSoundPath);
+                case GeyserConfigurator.GeyserShape.Molten:
+                    if (string.IsNullOrEmpty(GeoTuner.metalGeyserTuningSoundPath))
+                        GeoTuner.metalGeyserTuningSoundPath = GlobalAssets.GetSound("GeoTuner_Tuning_Volcano");
+                    return !string.IsNullOrEmpty(GeoTuner.metalGeyserTuningSoundPath);
+                default:
+                    return true;
+            }
+        }
+    }
+
     internal static class ResearchReserve
     {
         private sealed class Pending
