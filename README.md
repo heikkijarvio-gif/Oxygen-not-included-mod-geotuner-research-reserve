@@ -18,6 +18,8 @@ Alternatively, build `src/geotuner_research_reserve.csproj` with .NET Framework 
 
 ## Install
 
+Subscribe on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3858147821), enable the mod in the game and restart when prompted.
+
 Copy the contents of `mod/` into `Documents/Klei/OxygenNotIncluded/mods/Local/GeotunerResearchReserve/`, enable the mod in the game and restart when prompted. The included DLL was built against game build 766861.
 
 ## Behavior

@@ -5,4 +5,6 @@ description: |-
   complete another normal research job to add one charge, up to 200%. Each job
   consumes the usual material batch. Data still drains only while the geyser
   erupts; geyser output, temperature, power use and tuning limits are unchanged.
+
+  Source code: https://github.com/heikkijarvio-gif/Oxygen-not-included-mod-geotuner-research-reserve
 staticID: HeikkiJarvio.GeotunerResearchReserve
