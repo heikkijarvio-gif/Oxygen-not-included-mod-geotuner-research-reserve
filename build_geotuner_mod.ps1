@@ -20,10 +20,24 @@ if (-not (Test-Path -LiteralPath $compiler)) {
     throw 'The Windows .NET Framework C# compiler was not found.'
 }
 $source = Join-Path $PSScriptRoot 'src\geotuner_research_reserve.cs'
-$output = Join-Path $PSScriptRoot 'mod\GeotunerResearchReserve.dll'
+$buildDir = Join-Path $PSScriptRoot 'bin'
+New-Item -ItemType Directory -Force $buildDir | Out-Null
+$output = Join-Path $buildDir 'GeotunerResearchReserve.dll'
 $arguments = @('/nologo', '/target:library', '/optimize+', "/out:$output")
 $arguments += $references | ForEach-Object { "/reference:$(Join-Path $managed $_)" }
 $arguments += $source
 & $compiler @arguments
 if ($LASTEXITCODE -ne 0) { throw "Compilation failed: $LASTEXITCODE" }
-Write-Output "Built $output"
+$versionLine = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'mod\mod_info.yaml') |
+    Where-Object { $_ -match '^version:\s*\S+' } | Select-Object -First 1
+if (-not $versionLine) { throw 'Missing version in mod_info.yaml.' }
+$version = ($versionLine -replace '^version:\s*', '').Trim()
+if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid mod version: $version" }
+$modDir = Join-Path $PSScriptRoot 'mod'
+$versioned = Join-Path $modDir ("GeotunerResearchReserve_v{0}.dll" -f $version)
+Get-ChildItem -LiteralPath $modDir -Filter 'GeotunerResearchReserve_v*.dll' |
+    Where-Object { $_.FullName -ne $versioned } | ForEach-Object {
+        Move-Item -LiteralPath $_.FullName -Destination (Join-Path $buildDir ("previous_{0}_{1}" -f [guid]::NewGuid(), $_.Name))
+    }
+Copy-Item -LiteralPath $output -Destination $versioned -Force
+Write-Output "Built $versioned"
